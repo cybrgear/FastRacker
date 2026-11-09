@@ -1,5 +1,5 @@
 :root {
-    --header-bg-color: red;
+    --header-color: red;
     --primary-color: #ff5722;
     --bg-color: #121212;
     --card-bg: #1e1e1e;
@@ -15,7 +15,7 @@ body {
 }
 
 header {
-    background-color: var(--header-bg-color);
+    background: linear-gradient(145deg, rgba(109, 7, 17, 1) 0%, rgba(211, 14, 34, 1) 100%);
     padding: 20px;
     text-align: center;
     border-bottom: 2px solid var(--primary-color);
