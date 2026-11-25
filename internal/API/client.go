@@ -14,7 +14,7 @@ var httpClient = &http.Client{
 
 // GetArtists récupère la liste des artistes depuis l'API externe en toute sécurité
 func GetArtists() ([]models.Artist, error) {
-	resp, err := httpClient.Get("https://groupietrackers.herokuapp.com/api/artists")
+	resp, err := httpClient.Get("https://groupietrackers.01edu.ai/api/artists")
 	if err != nil {
 		return nil, err
 	}
