@@ -27,6 +27,52 @@ header {
     padding: 0 20px;
 }
 
+.app-layout {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    width: 100%;
+    min-height: calc(100vh - 140px);
+    margin: 0;
+}
+
+.sidebar {
+    background-color: #000000;
+    border-right: 4px solid #008000;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 14px 12px;
+    border-bottom: 4px solid #008000;
+    background-color: #500000;
+    color: var(--text-color);
+    text-align: center;
+    text-decoration: none;
+}
+
+.sidebar-link:hover,
+.sidebar-link:focus-visible {
+    background-color: #720000;
+}
+
+.app-layout > .container {
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+}
+
+@media (max-width: 767px) {
+    .app-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        border-right: 0;
+        border-bottom: 4px solid #008000;
+    }
+}
+
 /*Les fichiers CSS (main.css, cards.css, etc.) gèrent déjà
 l'apparence visuelle avec des variables globales
 (thème sombre, couleurs de design).*/

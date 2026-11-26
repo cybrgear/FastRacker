@@ -1,0 +1,53 @@
+.cards-grid.view-list {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cards-grid.view-list .card {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) max-content;
+    grid-template-areas:
+        "image title details"
+        "image creation details";
+    align-items: center;
+    gap: 8px 16px;
+    text-align: left;
+}
+
+.cards-grid.view-list .card img {
+    grid-area: image;
+    height: 110px;
+}
+
+.cards-grid.view-list .card h3 {
+    grid-area: title;
+    margin: 0;
+}
+
+.cards-grid.view-list .card p {
+    grid-area: creation;
+    margin: 0;
+}
+
+.cards-grid.view-list .card a {
+    grid-area: details;
+    justify-self: end;
+}
+
+@media (max-width: 767px) {
+    .cards-grid.view-list .card {
+        grid-template-columns: 80px minmax(0, 1fr);
+        grid-template-areas:
+            "image title"
+            "image creation"
+            "image details";
+        gap: 8px 12px;
+    }
+
+    .cards-grid.view-list .card img {
+        height: 80px;
+    }
+
+    .cards-grid.view-list .card a {
+        justify-self: start;
+    }
+}

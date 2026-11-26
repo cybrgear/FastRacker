@@ -1,0 +1,67 @@
+.artist-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: -20px -20px 16px;
+    border-bottom: 4px solid #008000;
+    background-color: var(--card-bg);
+}
+
+.toolbar-group {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 16px;
+    border: 0;
+}
+
+.toolbar-group + .toolbar-group {
+    border-left: 1px solid #333333;
+}
+
+.toolbar-group legend {
+    margin-bottom: 6px;
+    padding: 0;
+    color: #d0d0d0;
+    font-size: 0.8rem;
+}
+
+.toolbar-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.toolbar-button {
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 999px;
+    background-color: #d3d3d3;
+    color: #111111;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.toolbar-button:focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 2px;
+}
+
+.toolbar-button[aria-pressed="true"] {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+@media (max-width: 767px) {
+    .toolbar-group {
+        padding: 10px 8px;
+    }
+
+    .toolbar-buttons {
+        gap: 6px;
+    }
+
+    .toolbar-button {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+}

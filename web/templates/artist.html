@@ -1,4 +1,9 @@
-{{define "artist"}}
-    <h1>{{.Name}}</h1>
-    <p>Membres :{{.Members}}</p>
+{{define "content"}}
+    <h2>Artist: {{.Artist.Name}}</h2>
+    <img src="{{.Artist.Image}}" alt="Photo de {{.Artist.Name}}">
+    <ul>
+        {{range .Artist.Members}}
+            <li>{{.}}</li>
+        {{end}}
+    </ul>
 {{end}}

@@ -3,15 +3,15 @@ package API
 // Récupération des données d'artistes depuis l'API distante
 
 import (
-	"net/http"
-	"fmt"
-	"encoding/json"
 	"FastRacker/internal/API/models"
+	"encoding/json"
+	"fmt"
+	"net/http"
 )
 
 // GetLocations récupère la liste des lieux de concert
 func GetLocations() ([]models.Location, error) {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/locations")
+	resp, err := http.Get("https://groupietrackers.01edu.ia/api/locations")
 	if err != nil {
 		return nil, err
 	}
@@ -28,7 +28,7 @@ func GetLocations() ([]models.Location, error) {
 
 // GetDates récupère la liste des dates de concert
 func GetDates() ([]models.Date, error) {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/locations")
+	resp, err := http.Get("https://groupietrackers.01edu.ia/api/locations")
 	if err != nil {
 		return nil, err
 	}
@@ -45,11 +45,15 @@ func GetDates() ([]models.Date, error) {
 
 // GetRelations récupère les relations (lieux et dates associés par artiste)
 func GetRelations() ([]models.Relation, error) {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/locations")
+	resp, err := httpClient.Get("https://groupietrackers.01edu.ai/api/relation")
 	if err != nil {
 		return nil, err
 	}
 	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("GetRelations: unexpected HTTP status %s", resp.Status)
+	}
 
 	var relIndex models.RelationIndex
 	err = json.NewDecoder(resp.Body).Decode(&relIndex)
@@ -69,7 +73,7 @@ prête à être utilisée par les handlers.*/
 
 // GetRelationByArtistID récupère les relations (lieux et dates) d'un artiste via son ID
 func GetRelationByArtistID(id int) (models.Relation, error) {
-	url := fmt.Sprintf("https://groupietrackers.herokuapp.com/api/relation/%d", id)
+	url := fmt.Sprintf("https://groupietrackers.01edu.ai/api/relation/%d", id)
 	resp, err := http.Get(url)
 	if err != nil {
 		return models.Relation{}, err

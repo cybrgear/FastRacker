@@ -1,17 +1,37 @@
 {{define "content"}}
-<h2>Liste des Artistes</h2>
-<div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+
+<section class="artist-toolbar" aria-label="Options d'affichage des artistes">
+    <fieldset class="toolbar-group">
+        <legend>Arranged by :</legend>
+        <div class="toolbar-buttons">
+            <button type="button" class="toolbar-button" data-view="blocks" aria-pressed="true">Blocs</button>
+            <button type="button" class="toolbar-button" data-view="list" aria-pressed="false">List</button>
+        </div>
+    </fieldset>
+    <fieldset class="toolbar-group">
+        <legend>Sort by:</legend>
+        <div class="toolbar-buttons">
+            <button type="button" class="toolbar-button" data-sort="name" aria-pressed="false">Name</button>
+            <button type="button" class="toolbar-button" data-sort="latest-concert" aria-pressed="false">Latest concert</button>
+        </div>
+    </fieldset>
+</section>
+<div class="artist-search" role="search">
+    <input type="search" aria-label="Rechercher un artiste" placeholder="Search Bar" autocomplete="off">
+</div>
+<p class="search-empty" hidden>Aucun artiste ne correspond à cette recherche.</p>
+<div class="cards-grid view-blocks">
     {{range .}}
-    <div class="card" style="background: #1e1e1e; border-radius: 8px; overflow: hidden; padding: 15px; text-align: center;">
-        <img src="{{.Image}}" alt="{{.Name}}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
-        <h3>{{.Name}}</h3>
-        <p>Création : {{.CreationDate}}</p>
-        <a href="/artist?id={{.ID}}" style="color: #ff5722; text-decoration: none; font-weight: bold;">Voir les détails</a>
+    <div class="card" data-name="{{.Artist.Name}}" data-latest-concert="{{.LatestConcert}}">
+        <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
+        <h3>{{.Artist.Name}}</h3>
+        <p>Création : {{.Artist.CreationDate}}</p>
+        <a href="/artist?id={{.Artist.ID}}">Voir les détails</a>
     </div>
     {{end}}
 </div>
 {{end}}
 
-<!--index.html utilise une boucle Go ({{range .}})
+<!--index.html utilise une boucle Go (range .)
 pour afficher dynamiquement chaque artiste sous
 forme de carte stylisée.-->

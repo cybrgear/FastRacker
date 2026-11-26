@@ -1,0 +1,42 @@
+.artist-search {
+    width: min(440px, 100%);
+    margin: 12px 12px 20px;
+}
+
+.artist-search input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background-color: #d3d3d3;
+    color: #111111;
+    font: inherit;
+}
+
+.artist-search input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.search-empty {
+    margin: 0 12px 20px;
+    color: #d0d0d0;
+}
+
+.cards-grid .card[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .artist-search {
+        width: 100%;
+        margin: 12px 0 20px;
+    }
+
+    .search-empty {
+        margin-right: 0;
+        margin-left: 0;
+    }
+}
