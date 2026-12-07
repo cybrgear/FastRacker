@@ -1,0 +1,9 @@
+.artist {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.list-members {
+    padding: 0;
+}
