@@ -1,0 +1,13 @@
+.cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { min-width: 0; overflow: hidden; border-radius: 22px; background: white; border: 1px solid rgba(0,0,0,.04); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,0,0,.11); }
+.card a { display: block; }
+.card-image { aspect-ratio: 1.12; overflow: hidden; background: #ededf0; }
+.card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.card:hover .card-image img { transform: scale(1.025); }
+.card-body { min-height: 145px; padding: 18px 20px 16px; display: flex; flex-direction: column; }
+.card-kicker { margin: 0 0 8px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.card h3 { margin: 0; font-size: 20px; line-height: 1.12; letter-spacing: -.03em; }
+.card-link { margin-top: auto; color: var(--accent); font-size: 12px; } .card-link b { margin-left:4px; }
+@media (max-width: 1000px) { .cards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 520px) { .cards-grid { grid-template-columns: 1fr; } }

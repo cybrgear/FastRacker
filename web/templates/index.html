@@ -1,13 +1,77 @@
 {{define "content"}}
-<h2>Liste des Artistes</h2>
-<div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
-    {{range .}}
-    <div class="card" style="background: #1e1e1e; border-radius: 8px; overflow: hidden; padding: 15px; text-align: center;">
-        <img src="{{.Image}}" alt="{{.Name}}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
-        <h3>{{.Name}}</h3>
-        <p>Création : {{.CreationDate}}</p>
-        <a href="/artist?id={{.ID}}" style="color: #ff5722; text-decoration: none; font-weight: bold;">Voir les détails</a>
+<section class="hero">
+    <p class="eyebrow">L'actualité des artistes</p>
+    <h1>Explorez les scènes<br><span>qui vous inspirent.</span></h1>
+    <p class="hero-copy">Découvrez les groupes, leurs membres et leurs destinations de concert.</p>
+    <div class="search-wrap">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+        <input id="artist-search" type="search" autocomplete="off" placeholder="Rechercher un artiste, membre, lieu…" aria-label="Rechercher">
+        <div id="search-suggestions" class="suggestions" role="listbox"></div>
     </div>
-    {{end}}
-</div>
+</section>
+
+<section class="catalog" id="artists">
+    <aside class="filter-panel" id="filters">
+        <div class="filter-heading">
+            <h2>Affiner</h2>
+            <button id="reset-filters" type="button">Réinitialiser</button>
+        </div>
+        <form id="filter-form">
+            <fieldset>
+                <legend>Année de création</legend>
+                <div class="range-row">
+                    <input name="creation_from" type="number" min="1900" max="2026" placeholder="De">
+                    <input name="creation_to" type="number" min="1900" max="2026" placeholder="À">
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Premier album</legend>
+                <div class="range-row">
+                    <input name="album_from" type="text" placeholder="JJ-MM-AAAA">
+                    <input name="album_to" type="text" placeholder="JJ-MM-AAAA">
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Nombre de membres</legend>
+                <div class="range-row">
+                    <input name="members_from" type="number" min="1" placeholder="De">
+                    <input name="members_to" type="number" min="1" placeholder="À">
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Lieu de concert</legend>
+                <input name="locations" type="text" placeholder="USA, London, Paris…">
+            </fieldset>
+            <button class="apply-button" type="submit">Appliquer les filtres</button>
+        </form>
+    </aside>
+
+    <div class="results">
+        <div class="results-heading">
+            <p><strong id="result-count">{{len .}}</strong> artistes</p>
+            <span>Découvrir</span>
+        </div>
+        <div class="cards-grid" id="cards-grid">
+            {{range .}}
+            <article class="card">
+                <a href="/artist?id={{.ID}}" aria-label="Voir {{.Name}}">
+                    <div class="card-image">
+                        <img src="{{.Image}}" alt="{{.Name}}" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <p class="card-kicker">{{.CreationDate}} · {{len .Members}} membre{{if ne (len .Members) 1}}s{{end}}</p>
+                        <h3>{{.Name}}</h3>
+                        <span class="card-link">Découvrir <b>→</b></span>
+                    </div>
+                </a>
+            </article>
+            {{else}}
+            <div class="empty-state">
+                <h2>Aucun artiste trouvé</h2>
+                <p>Modifiez vos filtres pour élargir la sélection.</p>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</section>
 {{end}}

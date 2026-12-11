@@ -5,7 +5,8 @@ import (
 	"net/http"
 	"path/filepath"
 
-	"FastRacker/internal/API"
+	"FastRacker/internal/filter"
+	"FastRacker/internal/store"
 )
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
@@ -14,11 +15,16 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	artists, err := API.GetArtists()
-	if err != nil {
+	if err := store.Default.Load(); err != nil {
 		ErrorHandler(w, r, http.StatusInternalServerError)
 		return
 	}
+	artists, locationIndex, _, _ := store.Default.Data()
+	locationMap := make(map[int][]string)
+	for _, item := range locationIndex.Index {
+		locationMap[item.ID] = item.Locations
+	}
+	filtered := filter.Artists(r, artists, locationMap)
 
 	// Chemins des templates (Layout + Index)
 	tmplFiles := []string{
@@ -32,7 +38,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = tmpl.ExecuteTemplate(w, "layout", artists)
+	err = tmpl.ExecuteTemplate(w, "layout", filtered)
 	if err != nil {
 		ErrorHandler(w, r, http.StatusInternalServerError)
 	}

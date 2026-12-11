@@ -1,0 +1,11 @@
+.filter-panel { align-self:start; position:sticky; top:76px; }
+.filter-heading { height:54px; display:flex; align-items:flex-start; justify-content:space-between; }
+.filter-heading h2 { margin:4px 0 0; font-size:18px; letter-spacing:-.02em; }
+.filter-heading button { border:0; background:none; color:var(--accent); padding:4px 0; font-size:12px; cursor:pointer; }
+.filter-panel fieldset { margin:0 0 18px; padding:0; border:0; }
+.filter-panel legend { margin-bottom:8px; color:var(--muted); font-size:12px; }
+.range-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.filter-panel input { width:100%; height:42px; border:1px solid var(--line); border-radius:10px; padding:0 10px; background:white; color:var(--text); outline:none; font-size:13px; }
+.filter-panel input:focus { border-color:rgba(0,113,227,.5); }
+.apply-button { height:44px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:12px; padding:0 16px; background:var(--text); color:white; cursor:pointer; font-size:13px; font-weight:600; }
+.apply-button:hover { background:#333336; }
