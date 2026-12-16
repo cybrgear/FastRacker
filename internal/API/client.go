@@ -14,9 +14,17 @@ var httpClient = &http.Client{
 	Timeout: 10 * time.Second,
 }
 
-// GetArtists récupère la liste des artistes depuis l'API externe en toute sécurité
-func GetArtists() ([]models.Artist, error) {
-	resp, err := httpClient.Get("https://groupietrackers.01edu.ai/api/artists")
+const defaultAPIBase = "https://groupietrackers.01edu.ai/api"
+
+func apiBase() string {
+	if base := os.Getenv("GROUPIE_TRACKER_API"); base != "" {
+		return base
+	}
+	return defaultAPIBase
+}
+
+func getJSON(path string, destination interface{}) error {
+	resp, err := httpClient.Get(apiBase() + path)
 	if err != nil {
 		return err
 	}
