@@ -40,3 +40,4 @@
     if (!event.target.closest(".search-wrap")) menu.classList.remove("open");
   });
 })();
+
