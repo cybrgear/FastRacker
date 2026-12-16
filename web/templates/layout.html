@@ -3,18 +3,35 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>FastRacker - Groupie Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FastRacker</title>
     <link rel="stylesheet" href="/static/css/main.css">
     <link rel="stylesheet" href="/static/css/cards.css">
+    <link rel="stylesheet" href="/static/css/filters.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
-    <header>
-        <h1>FastRacker</h1>
-        <p>Découvrez vos artistes et groupes favoris</p>
-    </header>
-    <main class="container">
+    <nav class="nav-shell" aria-label="Navigation principale">
+        <a class="brand" href="/" aria-label="Accueil FastRacker">
+            <span class="brand-mark"></span>
+            <span>FastRacker</span>
+        </a>
+        <div class="nav-actions">
+            <a href="/#artists">Artistes</a>
+            <a href="/#filters">Filtres</a>
+        </div>
+    </nav>
+    <main>
         {{template "content" .}}
     </main>
+    <footer>
+        <span>FastRacker</span>
+        <span>Music discovery, beautifully tracked.</span>
+    </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/js/search.js"></script>
+    <script src="/static/js/filters.js"></script>
+    <script src="/static/js/map.js"></script>
 </body>
 </html>
 {{end}}

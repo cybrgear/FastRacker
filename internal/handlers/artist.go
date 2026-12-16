@@ -6,8 +6,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"FastRacker/internal/API"
-	"FastRacker/internal/API/models"
+	"FastRacker/internal/store"
 )
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
@@ -18,21 +17,12 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	artists, err := API.GetArtists()
-	if err != nil {
+	if err := store.Default.Load(); err != nil {
 		ErrorHandler(w, r, http.StatusInternalServerError)
 		return
 	}
-
-	var foundArtist *models.Artist
-	for i := range artists {
-		if artists[i].ID == id {
-			foundArtist = &artists[i]
-			break
-		}
-	}
-
-	if foundArtist == nil {
+	foundArtist, ok := store.Default.Artist(id)
+	if !ok {
 		ErrorHandler(w, r, http.StatusNotFound)
 		return
 	}

@@ -1,0 +1,36 @@
+{{define "content"}}
+<section class="artist-hero">
+    <a class="back-link" href="/">← Tous les artistes</a>
+    <div class="artist-layout">
+        <div class="artist-cover"><img src="{{.Image}}" alt="{{.Name}}"></div>
+        <div class="artist-summary">
+            <p class="eyebrow">Artiste / groupe</p>
+            <h1>{{.Name}}</h1>
+            <dl>
+                <div><dt>Création</dt><dd>{{.CreationDate}}</dd></div>
+                <div><dt>Premier album</dt><dd>{{.FirstAlbum}}</dd></div>
+                <div><dt>Membres</dt><dd>{{len .Members}}</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+<section class="detail-section">
+    <div><p class="eyebrow">Les artistes</p><h2>Membres</h2></div>
+    <div class="member-list">
+        {{range .Members}}<span>{{.}}</span>{{else}}<span>Information non disponible</span>{{end}}
+    </div>
+</section>
+<section class="detail-section split">
+    <div><p class="eyebrow">Dates</p><h2>Concerts</h2></div>
+    <div class="date-list">
+        {{range .Dates}}<span>{{.}}</span>{{else}}<span>Aucune date disponible</span>{{end}}
+    </div>
+</section>
+<section class="detail-section map-section" data-artist-id="{{.ID}}">
+    <div class="map-heading">
+        <div><p class="eyebrow">Géolocalisation</p><h2>Où ils sont passés</h2></div>
+        <p id="map-status">Chargement de la carte…</p>
+    </div>
+    <div id="concert-map" aria-label="Carte des lieux de concert"></div>
+</section>
+{{end}}
