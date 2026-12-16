@@ -58,6 +58,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .nav-cta span { padding-left: 5px; }
 .hero {
   position: relative;
+  z-index: 1;
   isolation: isolate;
   width: min(1400px, calc(100% - 48px));
   min-height: 690px;

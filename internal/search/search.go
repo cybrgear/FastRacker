@@ -42,8 +42,9 @@ func Suggestions(query string, artists []models.Artist, locations map[int][]stri
 			add(stringInt(artist.CreationDate), "date de création", artist.ID)
 		}
 		for _, location := range locations[artist.ID] {
-			if strings.Contains(strings.ToLower(location), query) {
-				add(location, "lieu de concert", artist.ID)
+			label := formatLocationLabel(location)
+			if strings.Contains(strings.ToLower(location), query) || strings.Contains(strings.ToLower(label), query) {
+				add(label, "lieu de concert", artist.ID)
 			}
 		}
 		if len(result) >= 12 {
@@ -51,6 +52,10 @@ func Suggestions(query string, artists []models.Artist, locations map[int][]stri
 		}
 	}
 	return result
+}
+
+func formatLocationLabel(location string) string {
+	return strings.NewReplacer("_", " ", "-", " ").Replace(location)
 }
 
 func stringInt(value int) string {
