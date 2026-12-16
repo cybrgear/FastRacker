@@ -4,21 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09090d">
     <title>FastRacker</title>
     <link rel="stylesheet" href="/static/css/main.css">
     <link rel="stylesheet" href="/static/css/cards.css">
-    <link rel="stylesheet" href="/static/css/filters.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
     <nav class="nav-shell" aria-label="Navigation principale">
         <a class="brand" href="/" aria-label="Accueil FastRacker">
-            <span class="brand-mark"></span>
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
             <span>FastRacker</span>
         </a>
         <div class="nav-actions">
-            <a href="/#artists">Artistes</a>
+            <a href="/#artists">Explorer</a>
             <a href="/#filters">Filtres</a>
+            <a class="nav-cta" href="/#artist-search">Découvrir <span aria-hidden="true">↗</span></a>
         </div>
     </nav>
     <main>
@@ -26,7 +27,7 @@
     </main>
     <footer>
         <span>FastRacker</span>
-        <span>Music discovery, beautifully tracked.</span>
+        <span>Explorer les artistes, groupes et scènes du monde.</span>
     </footer>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="/static/js/search.js"></script>

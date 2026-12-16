@@ -1,55 +1,84 @@
 {{define "content"}}
 <section class="hero">
-    <p class="eyebrow">L'actualité des artistes</p>
-    <h1>Explorez les scènes<br><span>qui vous inspirent.</span></h1>
-    <p class="hero-copy">Découvrez les groupes, leurs membres et leurs destinations de concert.</p>
-    <div class="search-wrap">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
-        <input id="artist-search" type="search" autocomplete="off" placeholder="Rechercher un artiste, membre, lieu…" aria-label="Rechercher">
-        <div id="search-suggestions" class="suggestions" role="listbox"></div>
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="status-pulse" aria-hidden="true"></span> FASTRACKER <span class="eyebrow-divider">/</span> MUSIC INDEX</p>
+        <h1>Explorez les scènes.<br><span>Trouvez votre prochain son.</span></h1>
+        <p class="hero-description">Un espace pour découvrir les artistes, leurs membres et les villes qui les ont accueillis.</p>
+        <div class="search-wrap">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+            <input id="artist-search" type="search" autocomplete="off" placeholder="Artiste, membre, ville, album…" aria-label="Rechercher">
+            <kbd>/</kbd>
+            <div id="search-suggestions" class="suggestions" role="listbox"></div>
+        </div>
+        <div class="hero-stats" aria-label="Contenu du catalogue">
+            <span><strong>{{len .}}</strong> artistes indexés</span>
+            <span class="stat-divider" aria-hidden="true"></span>
+            <span>4 ressources connectées</span>
+        </div>
     </div>
+    {{if .}}
+    {{with index . 0}}
+    <a class="feature-card" href="/artist?id={{.ID}}" aria-label="Découvrir {{.Name}}">
+        <img src="{{.Image}}" alt="" loading="eager">
+        <span class="feature-vignette" aria-hidden="true"></span>
+        <span class="feature-index">FASTRACKER <b>/</b> 01</span>
+        <span class="feature-content">
+            <span class="feature-label"><i aria-hidden="true"></i> À EXPLORER</span>
+            <span class="feature-meta">{{.CreationDate}} <b>·</b> {{len .Members}} membre{{if ne (len .Members) 1}}s{{end}}</span>
+            <span class="feature-name">{{.Name}}</span>
+            <span class="feature-link">Voir le profil <b aria-hidden="true">↗</b></span>
+        </span>
+    </a>
+    {{end}}
+    {{end}}
 </section>
 
 <section class="catalog" id="artists">
     <aside class="filter-panel" id="filters">
         <div class="filter-heading">
-            <h2>Affiner</h2>
-            <button id="reset-filters" type="button">Réinitialiser</button>
+            <div>
+                <p class="section-kicker">VOTRE SÉLECTION</p>
+                <h2>Filtres</h2>
+            </div>
+            <button id="reset-filters" type="button">Effacer</button>
         </div>
         <form id="filter-form">
             <fieldset>
-                <legend>Année de création</legend>
+                <legend><span class="filter-number">01</span> Année de création</legend>
                 <div class="range-row">
                     <input name="creation_from" type="number" min="1900" max="2026" placeholder="De">
                     <input name="creation_to" type="number" min="1900" max="2026" placeholder="À">
                 </div>
             </fieldset>
             <fieldset>
-                <legend>Premier album</legend>
+                <legend><span class="filter-number">02</span> Premier album</legend>
                 <div class="range-row">
                     <input name="album_from" type="text" placeholder="JJ-MM-AAAA">
                     <input name="album_to" type="text" placeholder="JJ-MM-AAAA">
                 </div>
             </fieldset>
             <fieldset>
-                <legend>Nombre de membres</legend>
+                <legend><span class="filter-number">03</span> Nombre de membres</legend>
                 <div class="range-row">
                     <input name="members_from" type="number" min="1" placeholder="De">
                     <input name="members_to" type="number" min="1" placeholder="À">
                 </div>
             </fieldset>
             <fieldset>
-                <legend>Lieu de concert</legend>
+                <legend><span class="filter-number">04</span> Lieu de concert</legend>
                 <input name="locations" type="text" placeholder="USA, London, Paris…">
             </fieldset>
-            <button class="apply-button" type="submit">Appliquer les filtres</button>
+            <button class="apply-button" type="submit">Appliquer les filtres <span aria-hidden="true">↗</span></button>
         </form>
     </aside>
 
     <div class="results">
         <div class="results-heading">
-            <p><strong id="result-count">{{len .}}</strong> artistes</p>
-            <span>Découvrir</span>
+            <div>
+                <p class="section-kicker">LA COLLECTION</p>
+                <h2>Artistes <span class="results-count" id="result-count">{{len .}}</span></h2>
+            </div>
+            <span class="results-note"><i aria-hidden="true"></i> Explorez le catalogue</span>
         </div>
         <div class="cards-grid" id="cards-grid">
             {{range .}}

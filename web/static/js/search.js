@@ -3,6 +3,18 @@
   const menu = document.querySelector("#search-suggestions");
   if (!input || !menu) return;
 
+  document.addEventListener("keydown", (event) => {
+    const active = document.activeElement;
+    const isTyping = active instanceof HTMLElement &&
+      (active.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName));
+    if (event.key === "/" && !isTyping && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      input.focus();
+    } else if (event.key === "Escape") {
+      menu.classList.remove("open");
+    }
+  });
+
   let timeout;
   input.addEventListener("input", () => {
     clearTimeout(timeout);
